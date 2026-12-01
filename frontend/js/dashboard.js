@@ -23,6 +23,13 @@
   function renderBars(d) {
     var wrap = document.getElementById("bars");
     wrap.textContent = "";
+
+    /* Pengguna baharu: jangan papar lima bar sifar — tunjuk keadaan kosong */
+    if (!Number(d.total || 0)) {
+      wrap.appendChild(el("div", "empty", "Belum ada permohonan. Tekan “Tambah Permohonan” untuk mula merekod."));
+      return;
+    }
+
     var rows = [
       ["Dipohon", Number(d.applied || 0)],
       ["Dalam Semakan", Number(d.under_review || 0)],

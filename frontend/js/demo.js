@@ -26,13 +26,10 @@
   }
 
   var on = qs.indexOf("demo=1") >= 0;
-  try {
-    if (localStorage.getItem("it_demo") === "1") on = true;
-  } catch (e) {}
 
-  if (on) {
-    try { localStorage.setItem("it_demo", "1"); } catch (e) {}
-  }
+  /* Bendera lama dibuang: mod demo TIDAK kekal antara sesi.
+     Ini punca akaun baharu nampak data contoh. */
+  try { localStorage.removeItem("it_demo"); } catch (e) {}
 
   var DB_KEY = "it_demo_db_v2";
 
