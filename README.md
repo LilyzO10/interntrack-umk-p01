@@ -244,5 +244,44 @@ Tangkapan skrin siap kongsi ada di `frontend/assets/screenshots/`:
 `01-login.png`, `02-dashboard.png`, `03-applications.png`, `04-calendar-dec.png`,
 `05-dashboard-mobile.png`.
 
+---
+
+## 12. API bersatu (v5) — satu workflow, satu endpoint
+
+Semua 11 aksi kini dalam **satu workflow**: `InternTrack API (satu endpoint)`
+(`aZpHUBj2gAr4NQeM`) — 47 nod, webhook + Switch.
+
+```
+POST https://n8n.demoappchat.com/webhook-test/interntrack-api
+Content-Type: application/x-www-form-urlencoded
+
+action=<aksi>&<medan lain>
+```
+
+| `action` | Medan | Guna |
+|---|---|---|
+| `login` | email, password | Log masuk |
+| `register` | full_name, email, password | Daftar akaun |
+| `dashboard` | — | Statistik + temu duga + notifikasi (SATU permintaan) |
+| `create_application` | student_name, email, company, position, application_date, status, follow_up_date, notes | Cipta permohonan + AI |
+| `list_applications` | — | Senarai permohonan |
+| `update_status` | id, status | Tukar status |
+| `list_interviews` | — | Senarai temu duga |
+| `create_interview` | student_name, email, company, position, interview_date, interview_time, interview_type, location, meeting_link, notes | Cipta temu duga |
+| `prep` | company, position, interview_type, notes | Soalan temu duga AI |
+| `list_notifications` | — | Senarai notifikasi |
+| `read_notification` | id | Tanda dibaca |
+
+Kesan pada demo:
+
+- **Satu workflow sahaja** perlu dibuka dan di-Execute.
+- Papan pemuka kini **1 permintaan** (dahulu 3), jadi cukup satu arm.
+- Setiap Execute masih melayani **satu permintaan** — had mod test, bukan had reka bentuk.
+
+Workflow lama 01–10 **tidak lagi digunakan** oleh aplikasi (boleh diarkib di n8n).
+Dua alat sokongan kekal berasingan: `00 - Demo Reset` (bersihkan data) dan
+`08 - Reminder Scheduler` (Schedule Trigger).
+
+
 
 

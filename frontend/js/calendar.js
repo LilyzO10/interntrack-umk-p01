@@ -77,7 +77,7 @@
   }
 
   function load() {
-    IT.get("interntrack-interviews")
+    IT.api("list_interviews")
       .then(function (data) {
         interviews = (data && data.interviews) || [];
         renderCalendar();
@@ -116,7 +116,7 @@
     button.disabled = true;
     host.appendChild(el("div", "empty", "AI sedang menjana soalan…"));
 
-    IT.post("interntrack-interview-prep", {
+    IT.api("prep", {
       company: iv.company,
       position: iv.position,
       interview_type: iv.interview_type,
@@ -197,7 +197,7 @@
     statusEl.textContent = "Menyimpan…";
     statusEl.className = "status is-info";
 
-    IT.post("interntrack-interview-create", payload)
+    IT.api("create_interview", payload)
       .then(function () {
         statusEl.textContent = "Temu duga disimpan.";
         statusEl.className = "status is-ok";

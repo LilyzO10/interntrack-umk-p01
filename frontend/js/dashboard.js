@@ -177,7 +177,7 @@
         btn.style.fontSize = ".82rem";
         btn.addEventListener("click", function () {
           btn.disabled = true;
-          IT.post("interntrack-notification-read", { id: n.id })
+          IT.api("read_notification", { id: n.id })
             .then(function () {
               chip.textContent = "Dibaca";
               chip.className = "chip chip-plain";
@@ -207,19 +207,15 @@
   }
 
   function load() {
-    Promise.all([
-      IT.get("interntrack-dashboard"),
-      IT.get("interntrack-interviews").catch(function () { return { interviews: [] }; }),
-      IT.get("interntrack-notifications").catch(function () { return { notifications: [] }; })
-    ])
-      .then(function (res) {
-        var stats = res[0] || {};
+    IT.api("dashboard")
+      .then(function (data) {
+        var stats = (data && data.stats) || {};
         renderStats(stats);
         renderBars(stats);
-        renderFollowUps(stats.upcoming);
-        renderRecent(stats.recent);
-        renderInterviews(res[1]);
-        renderNotifications(res[2]);
+        renderFollowUps(data.upcoming);
+        renderRecent(data.recent);
+        renderInterviews({ interviews: data.interviews || [] });
+        renderNotifications({ notifications: data.notifications || [] });
       })
       .catch(function (err) {
         fail("Gagal memuatkan data: " + err.message);

@@ -63,6 +63,15 @@
     get: function (path) { return IT.request(path, { method: "GET" }); },
     post: function (path, body) { return IT.request(path, { method: "POST", body: body }); },
 
+    /* Satu endpoint, routing ikut aksi di dalam body */
+    api: function (action, payload) {
+      var body = { action: action };
+      if (payload) {
+        Object.keys(payload).forEach(function (k) { body[k] = payload[k]; });
+      }
+      return IT.post("interntrack-api", body);
+    },
+
     statusClass: function (s) {
       var map = {
         "Applied": "chip-applied",

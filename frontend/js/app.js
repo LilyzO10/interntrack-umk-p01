@@ -139,7 +139,7 @@
     setLoading(true);
     setStatus("Menghantar maklumat…", "info");
 
-    IT.post("interntrack-application", payload)
+    IT.api("create_application", payload)
       .then(function (data) {
         if (!data || data.success !== true) {
           throw new Error("Respons tidak sah daripada pelayan.");

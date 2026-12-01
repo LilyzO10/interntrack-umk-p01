@@ -39,7 +39,7 @@
 
   function updateStatus(id, status, select) {
     select.disabled = true;
-    IT.post("interntrack-update", { id: id, status: status })
+    IT.api("update_status", { id: id, status: status })
       .then(function () {
         var row = all.filter(function (r) { return r.id === id; })[0];
         if (row) row.status = status;
@@ -116,7 +116,7 @@
   }
 
   function load() {
-    IT.get("interntrack-applications")
+    IT.api("list_applications")
       .then(function (data) {
         all = (data && data.applications) || [];
         render();

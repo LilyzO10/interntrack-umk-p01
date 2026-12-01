@@ -48,7 +48,7 @@
   }
 
   function submitLogin(payload) {
-    return IT.post("interntrack-login", payload).then(function (data) {
+    return IT.api("login", payload).then(function (data) {
       if (!data || data.success !== true || !data.user) {
         throw new Error("Respons tidak sah.");
       }
@@ -60,7 +60,7 @@
   }
 
   function submitRegister(payload) {
-    return IT.post("interntrack-register", payload).then(function (data) {
+    return IT.api("register", payload).then(function (data) {
       if (!data || data.success !== true) {
         throw new Error("Pendaftaran gagal.");
       }
