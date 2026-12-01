@@ -864,6 +864,93 @@ input:focus, textarea:focus, select:focus {
 }
 ::-webkit-scrollbar-thumb:hover { background: #b9bedd; background-clip: content-box; }
 
+/* ============ v7: palet lebih tegas + susun atur papan pemuka ============ */
+:root {
+  --bg: #eceefa;
+  --line: #e6e9f5;
+  --field: #f5f6fc;
+  --shadow: 0 16px 40px rgba(40, 48, 96, .10), 0 2px 8px rgba(40, 48, 96, .05);
+}
+
+body { background: var(--bg); }
+
+/* Kad: putih bersih, sudut lebih kemas, jalur warna di atas */
+.card {
+  border-radius: 20px;
+  padding: 22px 22px 24px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255, 255, 255, .9);
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #5b6bd6, #8f7bf0 55%, #3aa8d8);
+}
+
+.card:nth-of-type(2n)::before { background: linear-gradient(90deg, #3aa8d8, #5cc9a6); }
+.card:nth-of-type(3n)::before { background: linear-gradient(90deg, #e8a63a, #f0928b); }
+
+.card h2 { font-size: 1.02rem; letter-spacing: -.2px; margin-bottom: 2px; }
+
+/* Tiles statistik: gradien pejal, teks putih */
+.stat {
+  border-radius: 18px;
+  padding: 18px 18px 20px;
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(40, 48, 96, .16);
+}
+
+.stat .l {
+  color: rgba(255, 255, 255, .88);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-size: .68rem;
+  font-weight: 800;
+}
+
+.stat .n {
+  color: #fff;
+  font-size: 2.3rem;
+  font-weight: 800;
+  letter-spacing: -1.4px;
+  text-shadow: 0 2px 8px rgba(20, 25, 60, .18);
+}
+
+.stat::after {
+  width: 120px; height: 120px;
+  right: -40px; bottom: -54px;
+  border: 10px solid rgba(255, 255, 255, .16);
+  background: transparent;
+}
+
+.stat.total     { background: linear-gradient(135deg, #5560cd, #8189f0); }
+.stat.applied    { background: linear-gradient(135deg, #2f9dcd, #67c8ea); }
+.stat.review     { background: linear-gradient(135deg, #e0a02f, #f6c86a); }
+.stat.interview  { background: linear-gradient(135deg, #6a5bd6, #9a8bf2); }
+.stat.accepted   { background: linear-gradient(135deg, #2b9678, #5cc9a6); }
+.stat.rejected   { background: linear-gradient(135deg, #d1625a, #f2948c); }
+
+/* Jadual lebih bersih */
+table.data thead th {
+  background: #f3f5fd;
+  color: #5b6178;
+  font-size: .68rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  padding: 12px 14px;
+}
+
+table.data tbody tr:nth-child(even) { background: #fbfcff; }
+table.data tbody td { color: #4e5470; }
+
+/* Dock lebih tegas */
+.dock { box-shadow: 0 18px 40px rgba(40, 48, 96, .20), 0 2px 8px rgba(40, 48, 96, .08); }
+.dock-item.active { color: #2b3364; background: #e9ecfb; }
+
 /* ============ Responsive ============ */
 @media (max-width: 760px) {
   .app-shell { padding: 18px 14px 122px; }
