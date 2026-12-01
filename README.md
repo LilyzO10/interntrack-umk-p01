@@ -284,30 +284,36 @@ Dua alat sokongan kekal berasingan: `00 - Demo Reset` (bersihkan data) dan
 
 ---
 
-## 13. Mod Demo (tanpa n8n, tanpa Execute)
+## 13. Mod demo + sandaran automatik
 
-Untuk demo UI tanpa menekan Execute sama sekali:
+**A. Mod demo penuh** (tidak hubungi n8n sama sekali):
 
 ```
 http://127.0.0.1:5500/login.html?demo=1
 ```
 
-- Kesebelas aksi berfungsi (login, daftar, papan pemuka, permohonan, status,
-  temu duga, AI prep, notifikasi).
-- Data disimpan dalam `localStorage` pelayar — kekal selepas refresh.
-- Kredensial demo: `demo@interntrack.my` / `demo1234`.
-- Sepanduk **MOD DEMO** muncul di penjuru atas; klik “guna data hidup” untuk
-  kembali ke mod n8n.
+- Kesebelas aksi berfungsi; data dalam `localStorage` (kekal selepas refresh).
+- Kredensial: `demo@interntrack.my` / `demo1234`.
+- Penunjuk biru **MOD DEMO** di penjuru atas.
+- Matikan: `login.html?demo=0`.
 
-**Had yang perlu diakui:** mod ini **tidak menulis ke Data Table n8n** dan AI
-dijawab templat, bukan DeepSeek. Gunakan mod hidup (tanpa `?demo=1`) bila anda
-mahu membuktikan storan pangkalan data atau AI sebenar.
+**B. Sandaran automatik** (tanpa `?demo=1`, ini lalai):
 
-Matikan mod demo:
+Frontend cuba data hidup dahulu. Kalau n8n tidak menjawab (workflow belum
+di-Execute, 404, atau rangkaian putus), ia terus memaparkan data setempat
+supaya demo tidak terhenti:
 
-```
-login.html?demo=0
-```
+| Keadaan | Penunjuk |
+|---|---|
+| n8n menjawab | hijau **DATA HIDUP** — data sebenar dari Data Table |
+| n8n senyap | jingga **DATA SETEMPAT** — data dari pelayar, bukan pangkalan data |
+
+Ralat sebenar **tidak** disembunyikan: kata laluan salah (401), medan tidak sah
+(400) dan ralat pelayan (500) tetap dipaparkan kepada pengguna.
+
+**Had yang perlu diakui:** dalam keadaan *DATA SETEMPAT*, tiada apa yang ditulis
+ke Data Table dan AI dijawab templat. Gunakan mod hidup (Execute + F5) bila anda
+mahu membuktikan storan atau DeepSeek sebenar.
 
 
 

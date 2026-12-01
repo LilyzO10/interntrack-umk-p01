@@ -30,9 +30,9 @@
     if (localStorage.getItem("it_demo") === "1") on = true;
   } catch (e) {}
 
-  if (!on) return;
-
-  try { localStorage.setItem("it_demo", "1"); } catch (e) {}
+  if (on) {
+    try { localStorage.setItem("it_demo", "1"); } catch (e) {}
+  }
 
   var DB_KEY = "it_demo_db_v2";
 
@@ -249,37 +249,71 @@
     }
   };
 
-  IT.api = function (action, payload) {
+  function localCall(action, payload) {
     var fn = api[action];
     if (!fn) {
-      return Promise.reject(new Error("Aksi tidak dikenali dalam mod demo: " + action));
+      return Promise.reject(new Error("Aksi tidak dikenali: " + action));
     }
     return fn(payload || {});
+  }
+
+  /* Cuba data hidup dahulu. Kalau n8n tidak menjawab (tiada listener,
+     404, atau rangkaian putus), papar data setempat serta-merta. Ralat
+     sebenar (400/401/409/500) TIDAK ditutup — ia tetap dilaporkan. */
+  var liveApi = IT.api;
+
+  IT.api = function (action, payload) {
+    if (on) return localCall(action, payload);
+
+    return liveApi.call(IT, action, payload)
+      .then(function (r) {
+        badge("live");
+        return r;
+      })
+      .catch(function (err) {
+        var offline = !err || !err.status || err.status === 404;
+        if (!offline) {
+          badge("live");
+          throw err;
+        }
+        badge("local");
+        return localCall(action, payload);
+      });
   };
 
-  /* Sepanduk kecil supaya mod demo tidak disalah anggap sebagai data sebenar */
-  function banner() {
-    if (document.getElementById("demo-banner")) return;
-    var el = document.createElement("div");
-    el.id = "demo-banner";
-    el.setAttribute(
-      "style",
-      "position:fixed;z-index:9999;top:10px;right:10px;display:flex;gap:8px;align-items:center;" +
-      "padding:7px 12px;border-radius:999px;font:700 12px/1.2 Nunito,system-ui,sans-serif;" +
-      "background:#333d73;color:#fff;box-shadow:0 8px 22px rgba(40,48,96,.28)"
-    );
-    el.textContent = "MOD DEMO";
-    var a = document.createElement("a");
-    a.href = location.pathname.replace(/^.*\//, "");
-    a.textContent = "guna data hidup";
-    a.setAttribute("style", "color:#c9d0ff;text-decoration:underline;font-weight:700");
-    el.appendChild(a);
-    document.body.appendChild(el);
+  /* Penunjuk mod: supaya data setempat tidak disalah anggap data pangkalan */
+  var STYLE_BASE =
+    "position:fixed;z-index:9999;top:10px;right:10px;display:inline-flex;gap:6px;" +
+    "align-items:center;padding:7px 12px;border-radius:999px;" +
+    "font:700 11px/1.2 Nunito,system-ui,sans-serif;letter-spacing:.04em;" +
+    "box-shadow:0 8px 22px rgba(40,48,96,.26);cursor:default;pointer-events:auto";
+
+  var badgeEl = null;
+
+  function badge(mode) {
+    if (!document.body) {
+      document.addEventListener("DOMContentLoaded", function () { badge(mode); });
+      return;
+    }
+    if (!badgeEl) {
+      badgeEl = document.createElement("span");
+      badgeEl.id = "demo-banner";
+      document.body.appendChild(badgeEl);
+    }
+    if (mode === "local") {
+      badgeEl.setAttribute("style", STYLE_BASE + ";background:#b5731f;color:#fff");
+      badgeEl.textContent = "DATA SETEMPAT";
+      badgeEl.title = "n8n tidak menjawab (workflow belum di-Execute). Data dipaparkan dari pelayar ini, bukan dari Data Table.";
+    } else if (mode === "demo") {
+      badgeEl.setAttribute("style", STYLE_BASE + ";background:#333d73;color:#fff");
+      badgeEl.textContent = "MOD DEMO";
+      badgeEl.title = "Mod demo kekal. Buka dengan ?demo=0 untuk kembali ke data hidup.";
+    } else {
+      badgeEl.setAttribute("style", STYLE_BASE + ";background:#1f7a5c;color:#fff");
+      badgeEl.textContent = "DATA HIDUP";
+      badgeEl.title = "Data daripada workflow n8n.";
+    }
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", banner);
-  } else {
-    banner();
-  }
+  if (on) badge("demo");
 })();
