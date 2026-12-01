@@ -262,6 +262,17 @@
      sebenar (400/401/409/500) TIDAK ditutup — ia tetap dilaporkan. */
   var liveApi = IT.api;
 
+  /* Aksi yang MENULIS data. Untuk aksi ini, sandaran setempat TIDAK
+     digunakan — lebih baik gagal dengan jelas daripada menyimpan
+     senyap ke pelayar sedangkan pengguna sangka ia masuk ke pangkalan data. */
+  var WRITE_ACTIONS = {
+    create_application: 1,
+    create_interview: 1,
+    update_status: 1,
+    read_notification: 1,
+    register: 1
+  };
+
   IT.api = function (action, payload) {
     if (on) return localCall(action, payload);
 
@@ -276,6 +287,17 @@
           badge("live");
           throw err;
         }
+
+        if (WRITE_ACTIONS[action]) {
+          badge("local");
+          var e = new Error(
+            "n8n tidak menjawab, jadi data TIDAK disimpan. Tekan Execute pada workflow " +
+            "InternTrack API, kemudian cuba simpan semula."
+          );
+          e.status = 503;
+          throw e;
+        }
+
         badge("local");
         return localCall(action, payload);
       });
