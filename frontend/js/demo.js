@@ -281,38 +281,62 @@
       });
   };
 
-  /* Penunjuk mod: supaya data setempat tidak disalah anggap data pangkalan */
+  /* Lencana ikon kecil: kurang mengganggu berbanding pil teks */
   var STYLE_BASE =
-    "position:fixed;z-index:9999;top:10px;right:10px;display:inline-flex;gap:6px;" +
-    "align-items:center;padding:7px 12px;border-radius:999px;" +
-    "font:700 11px/1.2 Nunito,system-ui,sans-serif;letter-spacing:.04em;" +
-    "box-shadow:0 8px 22px rgba(40,48,96,.26);cursor:default;pointer-events:auto";
+    "position:fixed;z-index:9999;top:12px;right:12px;width:30px;height:30px;" +
+    "display:grid;place-items:center;border-radius:50%;border:none;padding:0;" +
+    "box-shadow:0 6px 16px rgba(40,48,96,.24);cursor:pointer;transition:transform .15s ease";
+
+  var ICONS = {
+    live: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+    local: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="3"/><path d="M6 12h.01M10 12h.01"/></svg>',
+    demo: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6.5L5.5 18a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3L14 9.5V3"/></svg>'
+  };
+
+  var TEXT = {
+    live: ["Data hidup", "Data daripada workflow n8n."],
+    local: ["Data setempat", "n8n tidak menjawab (workflow belum di-Execute). Data dipaparkan dari pelayar ini, bukan dari Data Table."],
+    demo: ["Mod demo", "Mod demo kekal. Buka dengan ?demo=0 untuk kembali ke data hidup."]
+  };
+
+  var COLOR = { live: "#1f7a5c", local: "#b5731f", demo: "#333d73" };
 
   var badgeEl = null;
 
+  /* Penunjuk hanya muncul jika diminta: ?badge=1 */
+  var SHOW_BADGE = /[?&]badge=1/.test(String(location.search || ""));
+
   function badge(mode) {
+    mode = mode || "live";
+
+    /* Simpan keadaan untuk semakan (console / alat pembangun) */
+    window.IT_DATA_MODE = mode;
+    try { console.info("[InternTrack] mod data:", mode); } catch (e) {}
+
+    if (!SHOW_BADGE) return;
+
     if (!document.body) {
       document.addEventListener("DOMContentLoaded", function () { badge(mode); });
       return;
     }
+
     if (!badgeEl) {
-      badgeEl = document.createElement("span");
+      badgeEl = document.createElement("button");
       badgeEl.id = "demo-banner";
+      badgeEl.type = "button";
+      badgeEl.addEventListener("click", function () {
+        var t = TEXT[badgeEl.dataset.mode] || TEXT.live;
+        if (window.IT && IT.toast) IT.toast(t[0] + " — " + t[1], badgeEl.dataset.mode === "live" ? "ok" : "info");
+      });
       document.body.appendChild(badgeEl);
     }
-    if (mode === "local") {
-      badgeEl.setAttribute("style", STYLE_BASE + ";background:#b5731f;color:#fff");
-      badgeEl.textContent = "DATA SETEMPAT";
-      badgeEl.title = "n8n tidak menjawab (workflow belum di-Execute). Data dipaparkan dari pelayar ini, bukan dari Data Table.";
-    } else if (mode === "demo") {
-      badgeEl.setAttribute("style", STYLE_BASE + ";background:#333d73;color:#fff");
-      badgeEl.textContent = "MOD DEMO";
-      badgeEl.title = "Mod demo kekal. Buka dengan ?demo=0 untuk kembali ke data hidup.";
-    } else {
-      badgeEl.setAttribute("style", STYLE_BASE + ";background:#1f7a5c;color:#fff");
-      badgeEl.textContent = "DATA HIDUP";
-      badgeEl.title = "Data daripada workflow n8n.";
-    }
+
+    var t = TEXT[mode];
+    badgeEl.dataset.mode = mode;
+    badgeEl.setAttribute("style", STYLE_BASE + ";background:" + COLOR[mode] + ";color:#fff");
+    badgeEl.setAttribute("aria-label", t[0]);
+    badgeEl.title = t[0] + " — " + t[1];
+    badgeEl.innerHTML = ICONS[mode];
   }
 
   if (on) badge("demo");
