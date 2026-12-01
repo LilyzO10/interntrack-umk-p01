@@ -282,6 +282,34 @@ Workflow lama 01–10 **tidak lagi digunakan** oleh aplikasi (boleh diarkib di n
 Dua alat sokongan kekal berasingan: `00 - Demo Reset` (bersihkan data) dan
 `08 - Reminder Scheduler` (Schedule Trigger).
 
+---
+
+## 13. Mod Demo (tanpa n8n, tanpa Execute)
+
+Untuk demo UI tanpa menekan Execute sama sekali:
+
+```
+http://127.0.0.1:5500/login.html?demo=1
+```
+
+- Kesebelas aksi berfungsi (login, daftar, papan pemuka, permohonan, status,
+  temu duga, AI prep, notifikasi).
+- Data disimpan dalam `localStorage` pelayar — kekal selepas refresh.
+- Kredensial demo: `demo@interntrack.my` / `demo1234`.
+- Sepanduk **MOD DEMO** muncul di penjuru atas; klik “guna data hidup” untuk
+  kembali ke mod n8n.
+
+**Had yang perlu diakui:** mod ini **tidak menulis ke Data Table n8n** dan AI
+dijawab templat, bukan DeepSeek. Gunakan mod hidup (tanpa `?demo=1`) bila anda
+mahu membuktikan storan pangkalan data atau AI sebenar.
+
+Matikan mod demo:
+
+```
+login.html?demo=0
+```
+
+
 
 
 
