@@ -744,6 +744,126 @@ input.invalid, textarea.invalid, select.invalid {
 
 .foot { margin: 22px 4px 0; font-size: .74rem; color: var(--muted); font-weight: 600; }
 
+/* ============ v6: sentuhan visual ============ */
+body::before, body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(70px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+body::before {
+  width: 420px; height: 420px;
+  left: -130px; top: -150px;
+  background: radial-gradient(circle, rgba(255, 194, 194, .8), transparent 70%);
+}
+
+body::after {
+  width: 520px; height: 520px;
+  right: -170px; top: 140px;
+  background: radial-gradient(circle, rgba(188, 203, 255, .7), transparent 70%);
+}
+
+/* Kepala halaman jadi sepanduk bergradien */
+.page-intro {
+  background: linear-gradient(135deg, #3b4680 0%, #5a63a8 55%, #7b6fb8 100%);
+  color: #fff;
+  border-radius: 26px;
+  padding: 26px 26px 24px;
+  margin: 0 0 18px;
+  box-shadow: 0 18px 44px rgba(59, 70, 128, .28);
+  position: relative;
+  overflow: hidden;
+}
+
+.page-intro::after {
+  content: "";
+  position: absolute;
+  right: -46px; top: -70px;
+  width: 190px; height: 190px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .13);
+}
+
+.page-intro h2 { color: #fff; font-size: 1.5rem; letter-spacing: -.6px; }
+.page-intro p { color: #dfe2f7; margin-top: 6px; font-weight: 600; }
+
+/* Kad: angkat sedikit bila hover */
+.card { position: relative; transition: transform .18s ease, box-shadow .18s ease; }
+.card:hover { transform: translateY(-2px); box-shadow: 0 18px 44px rgba(51, 61, 115, .12), 0 2px 8px rgba(51, 61, 115, .06); }
+
+/* Penanda warna kecil di hadapan tajuk kad */
+.card h2 { display: flex; align-items: center; gap: 9px; }
+
+.card h2::before {
+  content: "";
+  width: 9px; height: 9px;
+  border-radius: 3px;
+  background: var(--lav-deep);
+  box-shadow: 0 0 0 3px rgba(139, 150, 221, .18);
+  flex: 0 0 9px;
+}
+
+.card:nth-of-type(2n) h2::before { background: var(--butter-deep); box-shadow: 0 0 0 3px rgba(224, 169, 59, .18); }
+.card:nth-of-type(3n) h2::before { background: var(--sky-deep); box-shadow: 0 0 0 3px rgba(107, 182, 216, .18); }
+.card:nth-of-type(4n) h2::before { background: var(--mint-deep); box-shadow: 0 0 0 3px rgba(69, 166, 138, .18); }
+.card:nth-of-type(5n) h2::before { background: var(--coral-deep); box-shadow: 0 0 0 3px rgba(217, 117, 108, .18); }
+
+/* Kad statistik: kilau lembut + angka lebih besar */
+.stat { position: relative; overflow: hidden; transition: transform .16s ease, box-shadow .16s ease; }
+.stat:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(51, 61, 115, .12); }
+
+.stat::after {
+  content: "";
+  position: absolute;
+  right: -34px; bottom: -46px;
+  width: 104px; height: 104px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .55);
+}
+
+.stat .l, .stat .n { position: relative; z-index: 1; }
+.stat .n { font-size: 1.9rem; letter-spacing: -1px; }
+
+/* Butang bergradien */
+.btn { background: linear-gradient(135deg, #3b4680 0%, #5a63a8 60%, #6f67b0 100%); }
+.btn-ghost { background: #fff; }
+
+/* Dock berkaca */
+.dock {
+  background: rgba(255, 255, 255, .78);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+.dock-item.active { box-shadow: 0 6px 16px rgba(51, 61, 115, .14); }
+.dock-fab { background: linear-gradient(135deg, #3b4680, #6f67b0); }
+
+/* Jadual & medan */
+table.data tbody tr { transition: background .15s ease; }
+table.data th { letter-spacing: .12em; }
+
+input:focus, textarea:focus, select:focus {
+  border-color: #8b96dd;
+  box-shadow: 0 0 0 4px rgba(139, 150, 221, .18), 0 6px 16px rgba(51, 61, 115, .06);
+}
+
+/* Ruang untuk dock terapung */
+.app-shell { padding-bottom: 118px; }
+
+/* Bar skrol halus */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: #daddee;
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background: #b9bedd; background-clip: content-box; }
+
 /* ============ Responsive ============ */
 @media (max-width: 760px) {
   .app-shell { padding: 18px 14px 122px; }
