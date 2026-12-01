@@ -198,19 +198,29 @@
     statusEl.className = "status is-info";
 
     IT.api("create_interview", payload)
-      .then(function () {
+      .then(function (data) {
         statusEl.textContent = "Temu duga disimpan.";
         statusEl.className = "status is-ok";
         IT.toast("Temu duga disimpan", "ok");
         form.reset();
         toggleType();
+
+        /* Kemas kini senarai setempat — jangan panggil pelayan lagi,
+           kerana mod test n8n hanya melayan SATU permintaan. */
         interviews.push({
+          id: (data && data.recordId) || Date.now(),
+          company: payload.company,
+          position: payload.position,
           interview_date: payload.interview_date,
           interview_time: payload.interview_time,
-          company: payload.company
+          interview_type: payload.interview_type,
+          location: payload.location,
+          meeting_link: payload.meeting_link,
+          notes: payload.notes,
+          reminder_status: "pending"
         });
         renderCalendar();
-        load();
+        fillPrepSelect();
       })
       .catch(function (err) {
         statusEl.textContent = "Gagal: " + err.message;
