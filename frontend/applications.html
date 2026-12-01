@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="InternTrack — senarai permohonan latihan industri." />
+  <title>Permohonan | InternTrack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/theme.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="avatar" id="avatar">IT</div>
+      <div class="topbar-title">
+        <h1>Permohonan</h1>
+        <small>InternTrack</small>
+      </div>
+      <a class="bell" href="dashboard.html" aria-label="Notifikasi">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8" />
+          <path d="M13.7 21a2 2 0 0 1-3.4 0" />
+        </svg>
+      </a>
+    </header>
+
+    <div class="page-intro">
+      <h2>Senarai Permohonan</h2>
+      <p>Cari, tapis dan kemas kini status setiap permohonan.</p>
+    </div>
+
+    <main>
+      <section class="card">
+        <div class="toolbar">
+          <input id="q" type="search" placeholder="Cari syarikat atau jawatan…" aria-label="Cari permohonan" />
+          <select id="filter-status" aria-label="Tapis status">
+            <option value="">Semua status</option>
+            <option>Applied</option>
+            <option>Under Review</option>
+            <option>Interview</option>
+            <option>Accepted</option>
+            <option>Rejected</option>
+          </select>
+          <select id="sort" aria-label="Susun">
+            <option value="date-desc">Terbaru</option>
+            <option value="date-asc">Terlama</option>
+            <option value="company">Syarikat A–Z</option>
+          </select>
+          <span class="count" id="count"></span>
+        </div>
+        <div id="host"></div>
+      </section>
+
+      <p class="foot">InternTrack · prototaip Hermes UMK P01</p>
+    </main>
+  </div>
+
+  <nav class="dock" aria-label="Navigasi utama">
+    <a class="dock-item" href="dashboard.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v9a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2z" /></svg>
+      Papan
+    </a>
+    <a class="dock-item active" href="applications.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" /></svg>
+      Permohonan
+    </a>
+    <a class="dock-fab" href="index.html" aria-label="Tambah permohonan">+</a>
+    <a class="dock-item" href="calendar.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M8 3v4M16 3v4M3 11h18" /></svg>
+      Temu Duga
+    </a>
+    <a class="dock-item" href="#" id="logout">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 12H3M9 6l-6 6 6 6" /><path d="M13 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5" /></svg>
+      Keluar
+    </a>
+  </nav>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/common.js"></script>
+  <script src="js/applications.js"></script>
+</body>
+</html>

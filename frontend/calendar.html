@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="InternTrack — kalendar temu duga dan persediaan AI." />
+  <title>Temu Duga | InternTrack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/theme.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="avatar" id="avatar">IT</div>
+      <div class="topbar-title">
+        <h1>Temu Duga</h1>
+        <small>InternTrack</small>
+      </div>
+      <a class="bell" href="dashboard.html" aria-label="Notifikasi">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8" />
+          <path d="M13.7 21a2 2 0 0 1-3.4 0" />
+        </svg>
+      </a>
+    </header>
+
+    <div class="page-intro">
+      <h2>Kalendar Temu Duga</h2>
+      <p>Atur tarikh, masa dan lokasi — kemudian jana soalan dengan AI.</p>
+    </div>
+
+    <main>
+      <section class="card">
+        <div class="cal-head">
+          <span class="cal-title" id="cal-title">—</span>
+          <div class="cal-nav">
+            <button class="icon-btn" id="prev" type="button" aria-label="Bulan sebelum">‹</button>
+            <button class="icon-btn" id="next" type="button" aria-label="Bulan seterusnya">›</button>
+          </div>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+      </section>
+
+      <section class="card">
+        <h2>Persediaan AI</h2>
+        <p class="card-sub">Pilih temu duga — AI jana 5 soalan dan nasihat menjawab.</p>
+        <div class="toolbar">
+          <select id="prep-select" aria-label="Pilih temu duga" style="flex:1 1 240px">
+            <option value="">— Pilih temu duga —</option>
+          </select>
+          <button id="prep-btn" type="button" class="btn">Jana Soalan</button>
+        </div>
+        <div id="prep-result"></div>
+      </section>
+
+      <section class="card" id="tambah-temu-duga">
+        <h2>Tambah Temu Duga</h2>
+        <p class="card-sub">Simpan jadual baharu untuk dijejak dan diingatkan.</p>
+
+        <form id="iv-form" novalidate>
+          <div class="grid-2">
+            <div class="field">
+              <label for="iv_student">Nama pelajar</label>
+              <input id="iv_student" type="text" maxlength="80" placeholder="cth. Nur Aisyah" required />
+              <small class="error" data-error-for="iv_student"></small>
+            </div>
+            <div class="field">
+              <label for="iv_email">Emel</label>
+              <input id="iv_email" type="email" maxlength="120" placeholder="cth. aisyah@student.umk.edu.my" required />
+              <small class="error" data-error-for="iv_email"></small>
+            </div>
+            <div class="field">
+              <label for="iv_company">Syarikat</label>
+              <input id="iv_company" type="text" maxlength="120" placeholder="cth. Petronas Digital" required />
+              <small class="error" data-error-for="iv_company"></small>
+            </div>
+            <div class="field">
+              <label for="iv_position">Jawatan</label>
+              <input id="iv_position" type="text" maxlength="120" placeholder="cth. Software Engineering Intern" required />
+              <small class="error" data-error-for="iv_position"></small>
+            </div>
+            <div class="field">
+              <label for="iv_date">Tarikh</label>
+              <input id="iv_date" type="date" required />
+              <small class="error" data-error-for="iv_date"></small>
+            </div>
+            <div class="field">
+              <label for="iv_time">Masa</label>
+              <input id="iv_time" type="time" required />
+              <small class="error" data-error-for="iv_time"></small>
+            </div>
+            <div class="field">
+              <label for="iv_type">Jenis</label>
+              <select id="iv_type">
+                <option value="Online">Online</option>
+                <option value="On-site">On-site</option>
+                <option value="Phone">Phone</option>
+              </select>
+              <small class="error" data-error-for="iv_type"></small>
+            </div>
+            <div class="field" id="wrap-location" hidden>
+              <label for="iv_location">Lokasi</label>
+              <input id="iv_location" type="text" maxlength="160" placeholder="cth. Menara Petronas, KL" />
+              <small class="error" data-error-for="iv_location"></small>
+            </div>
+            <div class="field" id="wrap-link">
+              <label for="iv_link">Pautan mesyuarat</label>
+              <input id="iv_link" type="url" maxlength="300" placeholder="cth. https://meet.google.com/..." />
+              <small class="error" data-error-for="iv_link"></small>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="iv_notes">Nota <span class="opt">(pilihan)</span></label>
+            <textarea id="iv_notes" rows="3" maxlength="1000" placeholder="cth. Temu duga teknikal, 45 minit."></textarea>
+          </div>
+
+          <button id="iv-submit" type="submit" class="btn btn-full">
+            <span class="btn-label">Simpan Temu Duga</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+          <p id="iv-status" class="status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <p class="foot">InternTrack · prototaip Hermes UMK P01</p>
+    </main>
+  </div>
+
+  <nav class="dock" aria-label="Navigasi utama">
+    <a class="dock-item" href="dashboard.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v9a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2z" /></svg>
+      Papan
+    </a>
+    <a class="dock-item" href="applications.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" /></svg>
+      Permohonan
+    </a>
+    <a class="dock-fab" href="index.html" aria-label="Tambah permohonan">+</a>
+    <a class="dock-item active" href="calendar.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M8 3v4M16 3v4M3 11h18" /></svg>
+      Temu Duga
+    </a>
+    <a class="dock-item" href="#" id="logout">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 12H3M9 6l-6 6 6 6" /><path d="M13 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5" /></svg>
+      Keluar
+    </a>
+  </nav>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/common.js"></script>
+  <script src="js/calendar.js"></script>
+</body>
+</html>

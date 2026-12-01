@@ -1,0 +1,24 @@
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Log / sementara
+*.log
+*.tmp
+
+# Rahsia — jangan sekali-kali commit
+.env
+.env.*
+!.env.example
+
+# Tema lama (tidak lagi dirujuk oleh mana-mana halaman)
+frontend/css/styles.css
+frontend/css/app.css
+
+# Tangkapan skrin lama (digantikan oleh assets/screenshots/)
+frontend/assets/dashboard.png
+frontend/assets/preview-mobile.png
+frontend/assets/theme-teal.png

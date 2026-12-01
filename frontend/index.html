@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="InternTrack — rekod permohonan baharu dengan cadangan AI." />
+  <title>Tambah Permohonan | InternTrack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/theme.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="avatar" id="avatar">IT</div>
+      <div class="topbar-title">
+        <h1>Tambah Permohonan</h1>
+        <small>InternTrack</small>
+      </div>
+      <a class="bell" href="dashboard.html" aria-label="Notifikasi">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8" />
+          <path d="M13.7 21a2 2 0 0 1-3.4 0" />
+        </svg>
+      </a>
+    </header>
+
+    <div class="page-intro">
+      <h2>Permohonan Baharu</h2>
+      <p>Isi maklumat — AI cadangkan langkah susulan dan keutamaan.</p>
+    </div>
+
+    <main>
+      <section class="card">
+        <h2>Maklumat Permohonan</h2>
+        <p class="card-sub">Medan bertanda wajib perlu diisi.</p>
+
+        <form id="app-form" novalidate>
+          <div class="grid-2">
+            <div class="field">
+              <label for="student_name">Nama pelajar</label>
+              <input id="student_name" name="student_name" type="text" autocomplete="name"
+                     maxlength="80" placeholder="cth. Nur Aisyah" required />
+              <small class="error" data-error-for="student_name"></small>
+            </div>
+
+            <div class="field">
+              <label for="email">Emel</label>
+              <input id="email" name="email" type="email" autocomplete="email"
+                     maxlength="120" placeholder="cth. aisyah@student.umk.edu.my" required />
+              <small class="error" data-error-for="email"></small>
+            </div>
+
+            <div class="field">
+              <label for="company">Syarikat</label>
+              <input id="company" name="company" type="text" maxlength="120"
+                     placeholder="cth. Petronas Digital" required />
+              <small class="error" data-error-for="company"></small>
+            </div>
+
+            <div class="field">
+              <label for="position">Jawatan</label>
+              <input id="position" name="position" type="text" maxlength="120"
+                     placeholder="cth. Software Engineering Intern" required />
+              <small class="error" data-error-for="position"></small>
+            </div>
+
+            <div class="field">
+              <label for="application_date">Tarikh mohon</label>
+              <input id="application_date" name="application_date" type="date" required />
+              <small class="error" data-error-for="application_date"></small>
+            </div>
+
+            <div class="field">
+              <label for="status">Status</label>
+              <select id="status" name="status">
+                <option value="Applied">Applied</option>
+                <option value="Under Review">Under Review</option>
+                <option value="Interview">Interview</option>
+                <option value="Accepted">Accepted</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+              <small class="error" data-error-for="status"></small>
+            </div>
+
+            <div class="field">
+              <label for="follow_up_date">Tarikh susulan <span class="opt">(pilihan)</span></label>
+              <input id="follow_up_date" name="follow_up_date" type="date" />
+              <small class="error" data-error-for="follow_up_date"></small>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="notes">Nota <span class="opt">(pilihan)</span></label>
+            <textarea id="notes" name="notes" rows="4" maxlength="1000"
+                      placeholder="cth. Hantar melalui portal kerjaya, belum ada balasan."></textarea>
+            <div class="field-foot">
+              <small class="error" data-error-for="notes"></small>
+              <small class="counter"><span id="char-count">0</span>/1000</small>
+            </div>
+          </div>
+
+          <button id="submit-btn" type="submit" class="btn btn-full">
+            <span class="btn-label">Simpan &amp; Dapatkan Cadangan</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+
+          <p id="form-status" class="status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section id="result-card" class="card" hidden aria-labelledby="result-title">
+        <h2 id="result-title">Rekod Disimpan</h2>
+        <p class="card-sub">Keputusan analisis AI untuk permohonan ini.</p>
+
+        <div class="result-grid">
+          <div class="metric">
+            <span class="metric-label">Keutamaan</span>
+            <span id="r-priority" class="badge">—</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Status</span>
+            <span id="r-status" class="badge badge-neutral">—</span>
+          </div>
+        </div>
+
+        <div class="metric metric-wide">
+          <span class="metric-label">Cadangan langkah seterusnya</span>
+          <p id="r-next" class="improvement">—</p>
+        </div>
+
+        <dl class="meta">
+          <div><dt>Pelajar</dt><dd id="r-student">—</dd></div>
+          <div><dt>Syarikat</dt><dd id="r-company">—</dd></div>
+          <div><dt>Jawatan</dt><dd id="r-position">—</dd></div>
+        </dl>
+
+        <button id="again-btn" type="button" class="btn btn-ghost" style="margin-top:18px">Tambah permohonan lain</button>
+      </section>
+
+      <p class="foot">InternTrack · prototaip Hermes UMK P01</p>
+    </main>
+  </div>
+
+  <nav class="dock" aria-label="Navigasi utama">
+    <a class="dock-item" href="dashboard.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v9a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2z" /></svg>
+      Papan
+    </a>
+    <a class="dock-item" href="applications.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" /></svg>
+      Permohonan
+    </a>
+    <a class="dock-fab" href="index.html" aria-label="Tambah permohonan" style="box-shadow:0 0 0 4px #e7e9f8, 0 10px 22px rgba(51,61,115,.35)">+</a>
+    <a class="dock-item" href="calendar.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M8 3v4M16 3v4M3 11h18" /></svg>
+      Temu Duga
+    </a>
+    <a class="dock-item" href="#" id="logout">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 12H3M9 6l-6 6 6 6" /><path d="M13 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5" /></svg>
+      Keluar
+    </a>
+  </nav>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/common.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
