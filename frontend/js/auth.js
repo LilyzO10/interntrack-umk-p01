@@ -50,7 +50,7 @@
   function submitLogin(payload) {
     return IT.api("login", payload).then(function (data) {
       if (!data || data.success !== true || !data.user) {
-        throw new Error("Respons tidak sah.");
+        throw new Error((data && data.error) || "Emel atau kata laluan tidak sah.");
       }
       IT.auth.set({ name: data.user.name, email: data.user.email });
       statusEl.textContent = "Berjaya. Membuka papan pemuka…";
@@ -62,7 +62,12 @@
   function submitRegister(payload) {
     return IT.api("register", payload).then(function (data) {
       if (!data || data.success !== true) {
-        throw new Error("Pendaftaran gagal.");
+        var msg = (data && data.error) || "Pendaftaran gagal.";
+        if (/sudah didaftarkan/i.test(msg)) {
+          setError("email", "Emel ini sudah ada akaun. Sila guna tab Masuk.");
+          msg = "Emel ini sudah didaftarkan. Sila klik tab “Masuk” untuk log masuk.";
+        }
+        throw new Error(msg);
       }
       IT.auth.set({ name: data.user.name, email: data.user.email });
       statusEl.textContent = "Akaun dicipta. Membuka papan pemuka…";
