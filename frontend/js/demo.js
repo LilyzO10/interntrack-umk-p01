@@ -262,6 +262,10 @@
      sebenar (400/401/409/500) TIDAK ditutup — ia tetap dilaporkan. */
   var liveApi = IT.api;
 
+  /* Sandaran data setempat kini OPT-IN (?fallback=1). Lalai: tiada sandaran,
+     kerana backend sudah hidup dan data setiap pengguna berbeza. */
+  var ALLOW_FALLBACK = /[?&]fallback=1/.test(String(location.search || ""));
+
   /* Aksi yang MENULIS data. Untuk aksi ini, sandaran setempat TIDAK
      digunakan — lebih baik gagal dengan jelas daripada menyimpan
      senyap ke pelayar sedangkan pengguna sangka ia masuk ke pangkalan data. */
@@ -296,6 +300,11 @@
           );
           e.status = 503;
           throw e;
+        }
+
+        if (!ALLOW_FALLBACK) {
+          badge("live");
+          throw err;
         }
 
         badge("local");

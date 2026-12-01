@@ -315,6 +315,52 @@ Ralat sebenar **tidak** disembunyikan: kata laluan salah (401), medan tidak sah
 ke Data Table dan AI dijawab templat. Gunakan mod hidup (Execute + F5) bila anda
 mahu membuktikan storan atau DeepSeek sebenar.
 
+---
+
+## 14. Sistem hidup (v2) — berbilang pengguna, tiada Execute manual
+
+Workflow `InternTrack API v2 (pelbagai pengguna)` (`g3VY1frpiiXwPSGN`, 47 nod)
+telah **diterbitkan**. Endpoint produksi kekal hidup 24/7:
+
+```
+POST https://n8n.demoappchat.com/webhook/interntrack-api
+```
+
+Tiada lagi butang Execute. Frontend kini menggunakan `MODE: "production"` dalam
+`js/common.js`.
+
+### Pengasingan pengguna
+
+Setiap permintaan membawa `email` pengguna yang sedang log masuk (ditambah
+automatik oleh `IT.api`). Pelayan menapis semua bacaan dengan emel itu:
+
+| Aksi | Tapisan |
+|---|---|
+| `dashboard` | permohonan, temu duga, notifikasi — hanya `email` sendiri |
+| `list_applications` | hanya `email` sendiri |
+| `list_interviews` | hanya `email` sendiri |
+| `list_notifications` | hanya `email` sendiri |
+| `update_status` | `id` **dan** `email` mesti sepadan |
+| `read_notification` | `id` **dan** `email` mesti sepadan |
+| `create_*` | rekod ditulis dengan `email` pemilik |
+
+Tiada lajur baharu diperlukan — keempat-empat jadual (`users`, `applications`,
+`interviews`, `notifications`) sudah ada lajur `email`.
+
+### Aliran pengguna baharu
+
+1. Buka `login.html` → tab **Daftar** → nama, emel, kata laluan (min. 6 aksara).
+2. Sistem mencipta akaun (kata laluan dicincang SHA-256 dengan salt) dan log masuk.
+3. Papan pemuka kosong (0 permohonan) — setiap pengguna bermula bersih.
+4. Tambah permohonan → disimpan ke Data Table dengan emel mereka + cadangan AI.
+
+### Mod setempat
+
+- `?demo=1` — mod demo penuh (data contoh, tiada rangkaian).
+- `?fallback=1` — benarkan sandaran data setempat bila n8n senyap (lalai: mati).
+- `?badge=1` — tunjukkan lencana status data.
+
+
 
 
 

@@ -4,7 +4,7 @@
 
   var IT = {
     BASE: "https://n8n.demoappchat.com",
-    MODE: "test", // "test" -> /webhook-test/...  |  "production" -> /webhook/...
+    MODE: "production", // "test" -> /webhook-test/...  |  "production" -> /webhook/...
 
     url: function (path) {
       var prefix = IT.MODE === "test" ? "/webhook-test/" : "/webhook/";
@@ -68,6 +68,11 @@
       var body = { action: action };
       if (payload) {
         Object.keys(payload).forEach(function (k) { body[k] = payload[k]; });
+      }
+      /* Sertakan emel sesi supaya pelayan hanya pulangkan rekod pengguna ini */
+      if (action !== "login" && action !== "register") {
+        var u = IT.auth && IT.auth.get ? IT.auth.get() : null;
+        if (u && u.email && !body.email) { body.email = String(u.email).toLowerCase(); }
       }
       return IT.post("interntrack-api", body);
     },
